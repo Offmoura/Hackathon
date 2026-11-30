@@ -25,7 +25,7 @@ def _criar_client_teste(tmp_path: Path) -> tuple[TestClient, Settings]:
 def test_fluxo_completo_modo_demo(tmp_path: Path, monkeypatch) -> None:
     async def fake_classificar(descricao: str, settings=None, transport=None) -> ResultadoTriagem:
         return ResultadoTriagem(
-            categoria="Boleto",
+            categoria="Contas a receber",
             prioridade="média",
             resumo="Cliente solicita segunda via de boleto.",
             confianca=0.95,
@@ -70,7 +70,7 @@ def test_fluxo_completo_modo_demo(tmp_path: Path, monkeypatch) -> None:
         },
     )
     assert resp_post.status_code == 200
-    assert "Boleto" in resp_post.text
+    assert "Contas a receber" in resp_post.text
     assert "Enviar para a equipe" in resp_post.text
     assert "Falar com atendente" in resp_post.text
 
@@ -104,7 +104,7 @@ def test_fluxo_completo_modo_demo(tmp_path: Path, monkeypatch) -> None:
 def test_reclamacao_sugere_atendente_e_handoff_redireciona(tmp_path: Path, monkeypatch) -> None:
     async def fake_reclamacao(descricao: str, settings=None, transport=None) -> ResultadoTriagem:
         return ResultadoTriagem(
-            categoria="Reclamação",
+            categoria="Cálculo de multas rescisórias",
             prioridade="alta",
             resumo="Cliente registra reclamação formal urgente.",
             confianca=0.92,

@@ -30,6 +30,7 @@ class DadosEmailTriagem:
     prioridade: str
     resumo: str
     classificacao_automatica: bool
+    simulada: bool = False
 
 
 def gerar_codigo_solicitacao(agora: datetime | None = None) -> str:
@@ -44,7 +45,12 @@ def montar_mensagem_email(dados: DadosEmailTriagem, remetente: str, destinatario
     cnpj_formatado = formatar_cnpj(dados.cnpj)
     assunto = f"[{dados.codigo_solicitacao}] Triagem ({dados.categoria}) - CNPJ {cnpj_formatado}"
 
-    status_ia = "Automática" if dados.classificacao_automatica else "Revisão manual necessária (fallback)"
+    if dados.simulada:
+        status_ia = "SIMULADA (modo demonstração, sem IA real)"
+    elif dados.classificacao_automatica:
+        status_ia = "Automática"
+    else:
+        status_ia = "Revisão manual necessária (fallback)"
     corpo = (
         f"Código da solicitação: {dados.codigo_solicitacao}\n"
         f"ID da conversa (Blip): {dados.conversa_id}\n"

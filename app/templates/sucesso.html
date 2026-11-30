@@ -8,7 +8,7 @@
   <div class="alert alert-success">
     <p><strong>Código da solicitação:</strong></p>
     <div class="code-highlight">{{ codigo_solicitacao }}</div>
-    <p>Categoria: <strong>{{ categoria }}</strong></p>
+    <p>Categoria escolhida pela IA: <strong>{{ categoria }}</strong>{% if simulada %} <em>(simulada – modo demonstração)</em>{% endif %}</p>
   </div>
 
   <div class="alert alert-info">

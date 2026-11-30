@@ -23,7 +23,7 @@ def test_geracao_email_com_codigo_e_cnpj_no_assunto(tmp_path: Path) -> None:
         cnpj="11222333000181",
         email_cliente="maria@empresa.com.br",
         descricao_original="Solicito segunda via do boleto.",
-        categoria="Boleto",
+        categoria="Contas a receber",
         prioridade="média",
         resumo="Cliente pede segunda via de boleto.",
         classificacao_automatica=True,

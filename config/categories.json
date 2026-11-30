@@ -1,17 +1,17 @@
 {
   "categorias": [
-    "Financeiro",
-    "Boleto",
-    "Nota fiscal",
-    "Contrato",
-    "Cadastro",
-    "Suporte",
-    "Reclamação",
-    "Outros"
+    "Hotline",
+    "Telefonia como Serviço",
+    "Trade Solution",
+    "Contas a receber",
+    "Cálculo de desconto em faturamento",
+    "Cálculo de multas rescisórias",
+    "Fornecedores",
+    "Criação ou revisão conteúdo digital",
+    "Solicitação de envio de comunicado"
   ],
   "sugerir_atendente_categorias": [
-    "Reclamação",
-    "Contrato"
+    "Cálculo de multas rescisórias"
   ],
   "sugerir_atendente_prioridades": [
     "alta"

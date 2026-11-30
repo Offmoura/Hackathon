@@ -366,6 +366,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             prioridade=resultado.prioridade,
             resumo=resultado.resumo,
             classificacao_automatica=resultado.classificacao_automatica,
+            simulada=resultado.simulada,
         )
         enviar_email_triagem(dados_email, settings=cfg)
 
@@ -378,6 +379,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             context={
                 "codigo_solicitacao": codigo,
                 "categoria": resultado.categoria,
+                "simulada": resultado.simulada,
                 "confirmacao_sysaid": confirmacao_sysaid,
                 "handoff_url": cfg.human_handoff_url,
                 "demo_mode": cfg.demo_mode,

@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     model_name: str = Field(default="llama3.1:8b", alias="MODEL_NAME")
     ollama_timeout_seconds: float = Field(default=30.0, alias="OLLAMA_TIMEOUT_SECONDS")
     confidence_threshold: float = Field(default=0.60, alias="CONFIDENCE_THRESHOLD")
+    simulate_ai: bool = Field(default=True, alias="SIMULATE_AI")
 
     email_to: str = Field(default="atendimento@suaempresa.com.br", alias="EMAIL_TO")
     email_from: str = Field(default="triagem@suaempresa.com.br", alias="EMAIL_FROM")

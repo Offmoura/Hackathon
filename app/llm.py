@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import unicodedata
 from pathlib import Path
 from typing import Literal
 
@@ -55,6 +56,7 @@ class ResultadoTriagem(BaseModel):
     classificacao_automatica: bool
     aviso: str | None = None
     sugerir_atendente: bool = False
+    simulada: bool = False
 
 
 def sanitizar_texto_cliente(texto: str, max_chars: int = 2000) -> str:
@@ -82,6 +84,63 @@ def _fallback_resultado(descricao: str, sugerir_atendente: bool = False) -> Resu
         classificacao_automatica=False,
         aviso=FALLBACK_AVISO,
         sugerir_atendente=sugerir_atendente,
+    )
+
+
+# Palavras-chave usadas apenas na classificação SIMULADA (modo demonstração, sem Ollama).
+# A ordem importa: categorias mais específicas vêm primeiro.
+_PALAVRAS_CHAVE_SIMULACAO: list[tuple[str, tuple[str, ...]]] = [
+    ("Cálculo de multas rescisórias", ("multa", "rescis")),
+    ("Cálculo de desconto em faturamento", ("desconto",)),
+    ("Fornecedores", ("fornecedor",)),
+    ("Solicitação de envio de comunicado", ("comunicado", "comunicar")),
+    ("Criação ou revisão conteúdo digital", ("conteudo", "banner", "newsletter", "artigo", "post ", "site")),
+    ("Hotline", ("hotline", "linha direta", "linha privada")),
+    ("Trade Solution", ("trade", "mesa de operac", "ambiente critico", "turret")),
+    ("Telefonia como Serviço", ("telefonia", "ramal", "voip", "pabx", "ligac")),
+    ("Contas a receber", ("contas a receber", "faturamento", "fatura", "cobranca", "boleto", "nota fiscal", "pagamento")),
+]
+_PALAVRAS_URGENCIA = ("urgente", "urgencia", "parado", "parada", "fora do ar", "caiu", "caida", "hoje")
+_CATEGORIAS_PRIORIDADE_BAIXA = {"Fornecedores", "Criação ou revisão conteúdo digital"}
+
+
+def _normalizar(texto: str) -> str:
+    sem_acento = unicodedata.normalize("NFKD", texto.lower())
+    return "".join(c for c in sem_acento if not unicodedata.combining(c))
+
+
+def simular_classificacao(descricao: str, categorias: list[str]) -> ResultadoTriagem:
+    """Gera uma classificação FICTÍCIA por palavras-chave (apenas modo demonstração).
+
+    Sempre devolve uma categoria da lista configurada, marcada com ``simulada=True``.
+    """
+    texto = _normalizar(sanitizar_texto_cliente(descricao))
+    categoria = None
+    for nome, palavras in _PALAVRAS_CHAVE_SIMULACAO:
+        if nome in categorias and any(p in texto for p in palavras):
+            categoria = nome
+            break
+    encontrou = categoria is not None
+    if categoria is None:
+        categoria = categorias[0] if categorias else FALLBACK_CATEGORIA
+
+    urgente = any(p in texto for p in _PALAVRAS_URGENCIA)
+    if urgente:
+        prioridade = "alta"
+    elif categoria in _CATEGORIAS_PRIORIDADE_BAIXA:
+        prioridade = "baixa"
+    else:
+        prioridade = "média"
+
+    return ResultadoTriagem(
+        categoria=categoria,
+        prioridade=prioridade,
+        resumo=_resumo_fallback(descricao),
+        confianca=0.8 if encontrou else 0.3,
+        classificacao_automatica=True,
+        aviso=None,
+        sugerir_atendente=urgente,
+        simulada=True,
     )
 
 
@@ -176,6 +235,9 @@ async def classificar_chamado(
             response.raise_for_status()
             body = response.json()
     except (httpx.HTTPError, ValueError) as exc:
+        if cfg.demo_mode and cfg.simulate_ai:
+            logger.warning("Ollama indisponível (%s). Usando classificação SIMULADA (demo).", type(exc).__name__)
+            return simular_classificacao(descricao, cats_cfg.categorias)
         logger.warning("Falha ao consultar Ollama (%s). Aplicando fallback Revisar.", type(exc).__name__)
         return _fallback_resultado(descricao, sugerir_atendente=sugerir_por_texto)
 
@@ -184,6 +246,9 @@ async def classificar_chamado(
         parsed_json = json.loads(_extrair_json_bruto(raw_response))
         classificado = ClassificacaoLLM.model_validate(parsed_json)
     except (json.JSONDecodeError, ValidationError, TypeError) as exc:
+        if cfg.demo_mode and cfg.simulate_ai:
+            logger.warning("JSON inválido do modelo (%s). Usando classificação SIMULADA (demo).", type(exc).__name__)
+            return simular_classificacao(descricao, cats_cfg.categorias)
         logger.warning("JSON inválido retornado pelo modelo (%s). Aplicando fallback Revisar.", type(exc).__name__)
         return _fallback_resultado(descricao, sugerir_atendente=sugerir_por_texto)
 

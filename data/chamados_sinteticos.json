@@ -1,42 +1,362 @@
 [
-  {"id": 1, "nome": "Ana", "cnpj": "11.222.333/0001-81", "email": "ana.silva@exemplo.com.br", "descricao": "Preciso da segunda via do boleto da mensalidade que vence amanhã.", "categoria_esperada": "Boleto", "observacao": "Só primeiro nome, CNPJ válido"},
-  {"id": 2, "nome": "Carlos Eduardo Mendes", "cnpj": "11444777000161", "email": "carlos@exemplo.com.br", "descricao": "Nosso boleto veio com código de barras ilegível, podem reemitir?", "categoria_esperada": "Boleto", "observacao": "CNPJ sem pontuação"},
-  {"id": 3, "nome": "Mariana", "cnpj": "12.345.678/0001-95", "email": "mariana@exemplo.com.br", "descricao": "Não recebi o boleto referente ao mês de outubro para pagamento.", "categoria_esperada": "Boleto", "observacao": "Só primeiro nome"},
-  {"id": 4, "nome": "João Pedro Alves", "cnpj": "11.222.333/0001-99", "email": "joao@exemplo.com.br", "descricao": "Solicito atualização do boleto vencido com os juros calculados para hoje.", "categoria_esperada": "Boleto", "observacao": "CNPJ inválido (DV errado)"},
-  {"id": 5, "nome": "Fernanda Costa", "cnpj": "11.222.333/0001-81", "email": "fernanda@exemplo.com.br", "descricao": "O boleto de vocês venceu ontem, consigo pagar ainda ou precisa gerar outro?", "categoria_esperada": "Boleto", "observacao": "Pedido de boleto"},
-  {"id": 6, "nome": "Rafael", "cnpj": "11.444.777/0001-61", "email": "rafael@exemplo.com.br", "descricao": "Preciso da nota fiscal do serviço prestado no mês passado, ainda não chegou.", "categoria_esperada": "Nota fiscal", "observacao": "Só primeiro nome"},
-  {"id": 7, "nome": "Patrícia Nogueira", "cnpj": "12345678000195", "email": "patricia@exemplo.com.br", "descricao": "A NF-e veio com a razão social antiga, precisamos de carta de correção.", "categoria_esperada": "Nota fiscal", "observacao": "Nota fiscal com correção"},
-  {"id": 8, "nome": "Bruno", "cnpj": "00.000.000/0000-00", "email": "bruno@exemplo.com.br", "descricao": "Favor enviar o XML e o PDF da nota fiscal referente ao pedido 4412.", "categoria_esperada": "Nota fiscal", "observacao": "CNPJ inválido (sequência repetida)"},
-  {"id": 9, "nome": "Luciana Ferreira", "cnpj": "11.222.333/0001-81", "email": "luciana@exemplo.com.br", "descricao": "Nossa contabilidade precisa do DANFE da última fatura paga.", "categoria_esperada": "Nota fiscal", "observacao": "Nota fiscal"},
-  {"id": 10, "nome": "Thiago Rocha", "cnpj": "11.444.777/0001-61", "email": "thiago@exemplo.com.br", "descricao": "Quando será emitida a nota fiscal do pagamento que fizemos na terça-feira?", "categoria_esperada": "Nota fiscal", "observacao": "Nota fiscal"},
-  {"id": 11, "nome": "Camila", "cnpj": "12.345.678/0001-95", "email": "camila@exemplo.com.br", "descricao": "Queremos revisar a cláusula de reajuste do nosso contrato anual.", "categoria_esperada": "Contrato", "observacao": "Contrato, só primeiro nome"},
-  {"id": 12, "nome": "Eduardo Lima", "cnpj": "11.222.333/0001-81", "email": "eduardo@exemplo.com.br", "descricao": "Preciso solicitar a rescisão do contrato de prestação de serviços.", "categoria_esperada": "Contrato", "observacao": "Contrato"},
-  {"id": 13, "nome": "Juliana Martins", "cnpj": "11.444.777/0001-61", "email": "juliana@exemplo.com.br", "descricao": "Precisamos de um aditivo contratual para incluir mais 5 licenças.", "categoria_esperada": "Contrato", "observacao": "Contrato"},
-  {"id": 14, "nome": "Rodrigo", "cnpj": "123456", "email": "rodrigo@exemplo.com.br", "descricao": "Onde consigo baixar a cópia assinada do nosso contrato vigente?", "categoria_esperada": "Contrato", "observacao": "CNPJ inválido curto"},
-  {"id": 15, "nome": "Beatriz Santos", "cnpj": "12.345.678/0001-95", "email": "beatriz@exemplo.com.br", "descricao": "Quero confirmar qual é o prazo de fidelidade e multa do nosso contrato.", "categoria_esperada": "Contrato", "observacao": "Contrato"},
-  {"id": 16, "nome": "Marcelo Souza", "cnpj": "11.222.333/0001-81", "email": "marcelo@exemplo.com.br", "descricao": "Fomos cobrados em duplicidade na fatura deste mês, preciso de estorno.", "categoria_esperada": "Financeiro", "observacao": "Financeiro"},
-  {"id": 17, "nome": "Vanessa", "cnpj": "11.444.777/0001-61", "email": "vanessa@exemplo.com.br", "descricao": "Preciso confirmar se o pagamento via PIX realizado ontem já foi compensado.", "categoria_esperada": "Financeiro", "observacao": "Financeiro, só primeiro nome"},
-  {"id": 18, "nome": "Gustavo Oliveira", "cnpj": "12.345.678/0001-95", "email": "gustavo@exemplo.com.br", "descricao": "Gostaríamos de negociar o parcelamento de duas faturas em aberto.", "categoria_esperada": "Financeiro", "observacao": "Financeiro"},
-  {"id": 19, "nome": "Renata", "cnpj": "11.222.333/0001-81", "email": "renata@exemplo.com.br", "descricao": "Solicito envio dos dados bancários para pagamento por transferência.", "categoria_esperada": "Financeiro", "observacao": "Financeiro"},
-  {"id": 20, "nome": "Felipe Gomes", "cnpj": "11.444.777/0001-61", "email": "felipe@exemplo.com.br", "descricao": "Há uma divergência no valor cobrado na fatura em relação ao combinado.", "categoria_esperada": "Financeiro", "observacao": "Financeiro"},
-  {"id": 21, "nome": "Aline Ribeiro", "cnpj": "12.345.678/0001-95", "email": "aline@exemplo.com.br", "descricao": "Precisamos alterar o e-mail financeiro e o telefone de contato no cadastro.", "categoria_esperada": "Cadastro", "observacao": "Cadastro"},
-  {"id": 22, "nome": "Daniel", "cnpj": "11.222.333/0001-81", "email": "daniel@exemplo.com.br", "descricao": "Mudamos de endereço comercial, como atualizo o endereço da empresa?", "categoria_esperada": "Cadastro", "observacao": "Cadastro, só primeiro nome"},
-  {"id": 23, "nome": "Tatiana Carvalho", "cnpj": "11.444.777/0001-61", "email": "tatiana@exemplo.com.br", "descricao": "Preciso cadastrar um novo usuário administrador na conta da empresa.", "categoria_esperada": "Cadastro", "observacao": "Cadastro"},
-  {"id": 24, "nome": "Henrique", "cnpj": "99.999.999/9999-99", "email": "henrique@exemplo.com.br", "descricao": "Atualizem o responsável legal da nossa filial no portal.", "categoria_esperada": "Cadastro", "observacao": "CNPJ inválido"},
-  {"id": 25, "nome": "Larissa Dias", "cnpj": "12.345.678/0001-95", "email": "larissa@exemplo.com.br", "descricao": "Alteramos a razão social da empresa na Receita e precisamos atualizar aqui.", "categoria_esperada": "Cadastro", "observacao": "Cadastro"},
-  {"id": 26, "nome": "Pedro", "cnpj": "11.222.333/0001-81", "email": "pedro@exemplo.com.br", "descricao": "Urgente! O sistema caiu e ninguém consegue acessar a plataforma desde cedo.", "categoria_esperada": "Suporte", "observacao": "Urgente, só primeiro nome"},
-  {"id": 27, "nome": "Sérgio Barbosa", "cnpj": "11.444.777/0001-61", "email": "sergio@exemplo.com.br", "descricao": "Está dando erro 500 quando tentamos exportar o relatório mensal.", "categoria_esperada": "Suporte", "observacao": "Suporte técnico"},
-  {"id": 28, "nome": "Claudia", "cnpj": "12.345.678/0001-95", "email": "claudia@exemplo.com.br", "descricao": "Não consigo fazer login, o código de verificação não chega.", "categoria_esperada": "Suporte", "observacao": "Suporte, só primeiro nome"},
-  {"id": 29, "nome": "Matheus Pereira", "cnpj": "11.222.333/0001-81", "email": "matheus@exemplo.com.br", "descricao": "A integração via API parou de sincronizar os pedidos hoje pela manhã, urgente.", "categoria_esperada": "Suporte", "observacao": "Suporte urgente"},
-  {"id": 30, "nome": "Débora Castro", "cnpj": "11.444.777/0001-61", "email": "debora@exemplo.com.br", "descricao": "O aplicativo fecha sozinho toda vez que abro a tela de faturamento.", "categoria_esperada": "Suporte", "observacao": "Suporte"},
-  {"id": 31, "nome": "Leandro", "cnpj": "12.345.678/0001-95", "email": "leandro@exemplo.com.br", "descricao": "Quero registrar uma reclamação formal pelo péssimo atendimento de ontem.", "categoria_esperada": "Reclamação", "observacao": "Reclamação formal"},
-  {"id": 32, "nome": "Priscila Azevedo", "cnpj": "11.222.333/0001-81", "email": "priscila@exemplo.com.br", "descricao": "É um absurdo! Já abri três chamados sobre o mesmo erro e ninguém resolve.", "categoria_esperada": "Reclamação", "observacao": "Reclamação"},
-  {"id": 33, "nome": "Alexandre", "cnpj": "11.444.777/0001-61", "email": "alexandre@exemplo.com.br", "descricao": "Vou abrir queixa no Procon se essa cobrança indevida não for resolvida hoje.", "categoria_esperada": "Reclamação", "observacao": "Reclamação urgente"},
-  {"id": 34, "nome": "Simone Teixeira", "cnpj": "12.345.678/0001-95", "email": "simone@exemplo.com.br", "descricao": "Estou muito insatisfeita com a demora absurda para responderem meus e-mails.", "categoria_esperada": "Reclamação", "observacao": "Reclamação"},
-  {"id": 35, "nome": "Vinícius", "cnpj": "11.222.333/0001-81", "email": "vinicius@exemplo.com.br", "descricao": "O vendedor prometeu um recurso que não existe e quero registrar reclamação.", "categoria_esperada": "Reclamação", "observacao": "Reclamação"},
-  {"id": 36, "nome": "Bianca", "cnpj": "11.444.777/0001-61", "email": "bianca@exemplo.com.br", "descricao": "Oi, preciso de ajuda com uma coisa aqui.", "categoria_esperada": "Outros", "observacao": "Mensagem vaga"},
-  {"id": 37, "nome": "Ricardo Moreira", "cnpj": "12.345.678/0001-95", "email": "ricardo@exemplo.com.br", "descricao": "Vocês atendem também em outras cidades ou só na capital?", "categoria_esperada": "Outros", "observacao": "Dúvida geral"},
-  {"id": 38, "nome": "Fábio", "cnpj": "11.222.333/0001-81", "email": "fabio@exemplo.com.br", "descricao": "Gostaria de falar sobre uma possível parceria comercial com vocês.", "categoria_esperada": "Outros", "observacao": "Outros"},
-  {"id": 39, "nome": "Helena Cardoso", "cnpj": "11.444.777/0001-61", "email": "helena@exemplo.com.br", "descricao": "Não sei bem com qual setor falar, podem me direcionar?", "categoria_esperada": "Outros", "observacao": "Mensagem vaga"},
-  {"id": 40, "nome": "Igor", "cnpj": "12.345.678/0001-95", "email": "igor@exemplo.com.br", "descricao": "Preciso urgente de retorno sobre o assunto que mandei semana passada.", "categoria_esperada": "Outros", "observacao": "Mensagem vaga e urgente"}
+ {
+  "id": 1,
+  "nome": "Carlos Eduardo Mendes",
+  "cnpj": "11444777000161",
+  "email": "cliente1@exemplo.com.br",
+  "descricao": "A nossa linha direta com o banco parceiro caiu e não conseguimos fechar operações, urgente.",
+  "categoria_esperada": "Hotline",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 2,
+  "nome": "Mariana",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente2@exemplo.com.br",
+  "descricao": "Precisamos habilitar a Hotline com mais uma instituição financeira.",
+  "categoria_esperada": "Hotline",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 3,
+  "nome": "João Pedro Alves",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente3@exemplo.com.br",
+  "descricao": "A hotline está com ruído e a voz entrecortada desde cedo.",
+  "categoria_esperada": "Hotline",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 4,
+  "nome": "Fernanda Costa",
+  "cnpj": "11444777000161",
+  "email": "cliente4@exemplo.com.br",
+  "descricao": "Quero cadastrar novos ramais autorizados na nossa Hotline privada.",
+  "categoria_esperada": "Hotline",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 5,
+  "nome": "Rafael",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente5@exemplo.com.br",
+  "descricao": "Os ramais da telefonia em nuvem estão sem completar ligações desde as 9h.",
+  "categoria_esperada": "Telefonia como Serviço",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 6,
+  "nome": "Beatriz Lima",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente6@exemplo.com.br",
+  "descricao": "Preciso criar três novos ramais na nossa telefonia IP.",
+  "categoria_esperada": "Telefonia como Serviço",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 7,
+  "nome": "Lucas Prado",
+  "cnpj": "11444777000161",
+  "email": "cliente7@exemplo.com.br",
+  "descricao": "O VoIP está com atraso e eco nas chamadas.",
+  "categoria_esperada": "Telefonia como Serviço",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 8,
+  "nome": "Ana",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente8@exemplo.com.br",
+  "descricao": "Queremos migrar o PABX atual para a telefonia como serviço.",
+  "categoria_esperada": "Telefonia como Serviço",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 9,
+  "nome": "Carlos Eduardo Mendes",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente9@exemplo.com.br",
+  "descricao": "A plataforma Trade Solution da mesa de operações está fora do ar, operação parada!",
+  "categoria_esperada": "Trade Solution",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 10,
+  "nome": "Mariana",
+  "cnpj": "11444777000161",
+  "email": "cliente10@exemplo.com.br",
+  "descricao": "Precisamos incluir dois novos operadores no Trade Solution.",
+  "categoria_esperada": "Trade Solution",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 11,
+  "nome": "João Pedro Alves",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente11@exemplo.com.br",
+  "descricao": "Como integrar a Trade Solution ao nosso ambiente crítico de negociação?",
+  "categoria_esperada": "Trade Solution",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 12,
+  "nome": "Fernanda Costa",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente12@exemplo.com.br",
+  "descricao": "O Trade Solution está lento nos horários de pico da mesa.",
+  "categoria_esperada": "Trade Solution",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 13,
+  "nome": "Rafael",
+  "cnpj": "11444777000161",
+  "email": "cliente13@exemplo.com.br",
+  "descricao": "Preciso da segunda via do boleto que vence amanhã, não chegou no e-mail.",
+  "categoria_esperada": "Contas a receber",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 14,
+  "nome": "Beatriz Lima",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente14@exemplo.com.br",
+  "descricao": "Não consigo localizar o faturamento de outubro no portal.",
+  "categoria_esperada": "Contas a receber",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 15,
+  "nome": "Lucas Prado",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente15@exemplo.com.br",
+  "descricao": "Fomos cobrados em duplicidade na fatura deste mês, preciso de estorno.",
+  "categoria_esperada": "Contas a receber",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 16,
+  "nome": "Ana",
+  "cnpj": "11444777000161",
+  "email": "cliente16@exemplo.com.br",
+  "descricao": "Preciso confirmar se o pagamento realizado ontem já foi compensado em contas a receber.",
+  "categoria_esperada": "Contas a receber",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 17,
+  "nome": "Carlos Eduardo Mendes",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente17@exemplo.com.br",
+  "descricao": "Precisamos calcular o desconto do contrato anual no faturamento deste mês.",
+  "categoria_esperada": "Cálculo de desconto em faturamento",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 18,
+  "nome": "Mariana",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente18@exemplo.com.br",
+  "descricao": "Pode calcular o desconto por volume que negociamos para a fatura de novembro?",
+  "categoria_esperada": "Cálculo de desconto em faturamento",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 19,
+  "nome": "João Pedro Alves",
+  "cnpj": "11444777000161",
+  "email": "cliente19@exemplo.com.br",
+  "descricao": "Solicito o cálculo do desconto promocional aplicado ao faturamento do trimestre.",
+  "categoria_esperada": "Cálculo de desconto em faturamento",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 20,
+  "nome": "Fernanda Costa",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente20@exemplo.com.br",
+  "descricao": "O desconto acordado não apareceu na fatura, favor recalcular.",
+  "categoria_esperada": "Cálculo de desconto em faturamento",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 21,
+  "nome": "Rafael",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente21@exemplo.com.br",
+  "descricao": "Precisamos calcular a multa rescisória do contrato da filial de Campinas.",
+  "categoria_esperada": "Cálculo de multas rescisórias",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 22,
+  "nome": "Beatriz Lima",
+  "cnpj": "11444777000161",
+  "email": "cliente22@exemplo.com.br",
+  "descricao": "Qual será o valor da multa de rescisão se encerrarmos o contrato em dezembro?",
+  "categoria_esperada": "Cálculo de multas rescisórias",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 23,
+  "nome": "Lucas Prado",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente23@exemplo.com.br",
+  "descricao": "Solicito simulação da multa rescisória do contrato de telefonia.",
+  "categoria_esperada": "Cálculo de multas rescisórias",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 24,
+  "nome": "Ana",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente24@exemplo.com.br",
+  "descricao": "Quero saber o valor da multa por rescisão antes do fim da fidelidade.",
+  "categoria_esperada": "Cálculo de multas rescisórias",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 25,
+  "nome": "Carlos Eduardo Mendes",
+  "cnpj": "11444777000161",
+  "email": "cliente25@exemplo.com.br",
+  "descricao": "Preciso atualizar o e-mail e a conta bancária de um fornecedor cadastrado.",
+  "categoria_esperada": "Fornecedores",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 26,
+  "nome": "Mariana",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente26@exemplo.com.br",
+  "descricao": "Quero cadastrar um novo fornecedor no sistema.",
+  "categoria_esperada": "Fornecedores",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 27,
+  "nome": "João Pedro Alves",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente27@exemplo.com.br",
+  "descricao": "O CNPJ de um fornecedor está errado no cadastro, favor corrigir.",
+  "categoria_esperada": "Fornecedores",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 28,
+  "nome": "Fernanda Costa",
+  "cnpj": "11444777000161",
+  "email": "cliente28@exemplo.com.br",
+  "descricao": "Preciso inativar um fornecedor que encerrou as atividades.",
+  "categoria_esperada": "Fornecedores",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 29,
+  "nome": "Rafael",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente29@exemplo.com.br",
+  "descricao": "Preciso de um banner para divulgar nosso novo produto no site.",
+  "categoria_esperada": "Criação ou revisão conteúdo digital",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 30,
+  "nome": "Beatriz Lima",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente30@exemplo.com.br",
+  "descricao": "Podem revisar o texto da newsletter antes do envio?",
+  "categoria_esperada": "Criação ou revisão conteúdo digital",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 31,
+  "nome": "Lucas Prado",
+  "cnpj": "11444777000161",
+  "email": "cliente31@exemplo.com.br",
+  "descricao": "Solicito a criação de um artigo sobre mercado financeiro para o blog.",
+  "categoria_esperada": "Criação ou revisão conteúdo digital",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 32,
+  "nome": "Ana",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente32@exemplo.com.br",
+  "descricao": "Preciso revisar o conteúdo digital da página institucional.",
+  "categoria_esperada": "Criação ou revisão conteúdo digital",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 33,
+  "nome": "Carlos Eduardo Mendes",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente33@exemplo.com.br",
+  "descricao": "Gostaria de solicitar o envio de um comunicado sobre a mudança no horário de atendimento.",
+  "categoria_esperada": "Solicitação de envio de comunicado",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 34,
+  "nome": "Mariana",
+  "cnpj": "11444777000161",
+  "email": "cliente34@exemplo.com.br",
+  "descricao": "Precisamos enviar um comunicado aos clientes sobre a manutenção programada.",
+  "categoria_esperada": "Solicitação de envio de comunicado",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 35,
+  "nome": "João Pedro Alves",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente35@exemplo.com.br",
+  "descricao": "Favor disparar o comunicado de reajuste para toda a base até sexta.",
+  "categoria_esperada": "Solicitação de envio de comunicado",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 36,
+  "nome": "Fernanda Costa",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente36@exemplo.com.br",
+  "descricao": "Quero enviar um comunicado interno aos usuários do Community.",
+  "categoria_esperada": "Solicitação de envio de comunicado",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 37,
+  "nome": "Rafael",
+  "cnpj": "11444777000161",
+  "email": "cliente37@exemplo.com.br",
+  "descricao": "Oi, preciso de ajuda com uma coisa aqui.",
+  "categoria_esperada": "Revisar",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 38,
+  "nome": "Beatriz Lima",
+  "cnpj": "11.444.777/0001-61",
+  "email": "cliente38@exemplo.com.br",
+  "descricao": "Não sei bem com qual setor falar, podem me direcionar?",
+  "categoria_esperada": "Revisar",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 39,
+  "nome": "Lucas Prado",
+  "cnpj": "11.222.333/0001-81",
+  "email": "cliente39@exemplo.com.br",
+  "descricao": "Vocês atendem também em outras cidades?",
+  "categoria_esperada": "Revisar",
+  "observacao": "Sintético"
+ },
+ {
+  "id": 40,
+  "nome": "Ana",
+  "cnpj": "11444777000161",
+  "email": "cliente40@exemplo.com.br",
+  "descricao": "Preciso de retorno sobre o assunto que mandei semana passada.",
+  "categoria_esperada": "Revisar",
+  "observacao": "Sintético"
+ }
 ]
